@@ -1,4 +1,7 @@
 .gobincache
+.imgbuild-cache
+dist
+imgbuild
 node_modules
 package-lock.json
 .claude

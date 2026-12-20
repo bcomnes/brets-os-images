@@ -6,24 +6,22 @@ permissions: {}
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
 
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
-        go: ['^1.25.0']
-
     steps:
-    - uses: actions/checkout@v7
-      with:
-        persist-credentials: false
-    - uses: actions/setup-go@v7
-      with:
-        go-version: ${{ matrix.go }}
-        check-latest: true
-    - run: make all
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          check-latest: true
+
+      - name: Validate image configs and scripts
+        run: make test
 
   automerge:
     needs: test
