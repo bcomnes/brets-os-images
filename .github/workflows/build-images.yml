@@ -127,13 +127,13 @@ jobs:
         run: ./scripts/ci-build-image.sh
 
       - name: Upload compressed image artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.image.artifact }}.gz
           path: dist/${{ matrix.image.artifact }}.gz
 
       - name: Upload checksum artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.image.artifact }}.gz.sha256
           path: dist/${{ matrix.image.artifact }}.gz.sha256
