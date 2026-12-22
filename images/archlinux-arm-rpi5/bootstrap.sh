@@ -114,3 +114,6 @@ chmod 440 /etc/sudoers.d/wheel
 if [ "$cm5_usb" = "true" ]; then
   printf '\n[cm5]\ndtoverlay=dwc2,dr_mode=host\n' >> /boot/config.txt
 fi
+
+# Keep downloaded package archives out of the flashable image.
+pacman -Scc --noconfirm

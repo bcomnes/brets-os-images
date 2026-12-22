@@ -80,3 +80,6 @@ chmod 600 "/home/${username}/.ssh/authorized_keys"
 
 echo '%wheel ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/wheel
 chmod 440 /etc/sudoers.d/wheel
+
+# Keep downloaded package archives out of the flashable image.
+pacman -Scc --noconfirm

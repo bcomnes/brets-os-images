@@ -1,6 +1,7 @@
 name: build-images
 
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       target:
@@ -73,7 +74,7 @@ jobs:
       - name: Select image matrix
         id: matrix
         env:
-          TARGET: ${{ inputs.target }}
+          TARGET: ${{ inputs.target || 'all' }}
         run: ./scripts/ci-image-matrix.sh
 
   build:
@@ -96,11 +97,19 @@ jobs:
           go-version-file: go.mod
           check-latest: true
 
+      - name: Resolve base image cache key
+        id: base-cache
+        env:
+          CONFIG_PATH: ${{ matrix.image.config }}
+          VAR_FILE: ${{ matrix.image.var_file }}
+        run: bash ./scripts/ci-image-cache-key.sh
+
       - name: Cache downloaded base images
+        if: steps.base-cache.outputs.key != ''
         uses: actions/cache@v6
         with:
-          path: .imgbuild-cache
-          key: ${{ runner.os }}-${{ runner.arch }}-${{ matrix.image.name }}-imgbuild-cache
+          path: .imgbuild-cache/images
+          key: ${{ steps.base-cache.outputs.key }}
 
       - name: Build image
         env:
